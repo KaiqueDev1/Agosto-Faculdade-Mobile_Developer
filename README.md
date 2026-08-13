@@ -1,50 +1,74 @@
-# Welcome to your Expo app 👋
+# 📱 Catálogo Interativo Mobile com Listagem de Produtos por Categoria
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> **Projeto de Desenvolvimento Mobile (UniFECAF)** > Aplicação mobile responsiva em React Native para apresentação e consulta de catálogo de produtos por categorias, desenvolvida com Expo, Axios e Redux Toolkit.
 
-## Get started
+---
 
-1. Install dependencies
+## 📌 Sobre o Projeto
 
-   ```bash
-   npm install
-   ```
+Este aplicativo foi desenvolvido como parte da avaliação prática da disciplina de **Mobile Development**. O objetivo principal é simular o fluxo real de uma e-commerce mobile, incluindo autenticação de usuário com persistência de estado temporária, consumo de API REST externa, exibição responsiva em grid de duas colunas, navegação por abas e visualização detalhada de produtos.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Tecnologias Utilizadas
 
-In the output, you'll find options to open the app in a
+O projeto foi construído utilizando as melhores práticas do ecossistema React Native:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **[React Native](https://reactnative.dev/)**: Framework para desenvolvimento mobile multiplataforma.
+- **[Expo](https://expo.dev/)** (`v51+` / Expo Router): Ecossistema e roteamento baseado em arquivos.
+- **[TypeScript](https://www.typescriptlang.org/)**: Tipagem estática para maior segurança e integridade do código.
+- **[Axios](https://axios-http.com/)**: Cliente HTTP para consumo de endpoints da API [DummyJSON](https://dummyjson.com/).
+- **[Redux Toolkit](https://redux-toolkit.js.org/)**: Gerenciamento de estado global (sessão do usuário e autenticação).
+- **[React Native Safe Area Context](https://github.com/th3rdwave/react-native-safe-area-context)**: Lidar com entalhes (*notches*) e bordas de dispositivos modernos.
+- **[Expo Vector Icons / Ionicons](https://icons.expo.fyi/)**: Ícones vetoriais nativos para interface do usuário.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## ✨ Funcionalidades Principais
 
-When you're ready, run:
+1. **🔑 Tela de Login e Autenticação:**
+   - Interface idêntica ao protótipo no Figma.
+   - Validação de campos obrigatórios (E-mail e Senha).
+   - Recurso visual de ocultar/exibir senha.
+   - Armazenamento temporário do e-mail do usuário no estado global do Redux Toolkit.
 
-```bash
-npm run reset-project
-```
+2. **🛍️ Catálogo de Produtos (Aba Masculina e Feminina):**
+   - Consumo em tempo real dos endpoints de categorias da *DummyJSON*.
+   - Exibição em **Grelha Responsiva de 2 Colunas** ajustável a qualquer resolução (`useWindowDimensions`).
+   - Formatação e cálculo de preços com desconto em Reais (R$).
+   - Indicador visual de carregamento (`ActivityIndicator`).
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+3. **📄 Tela de Detalhes do Produto:**
+   - Captura dinâmica de parâmetros via Rota (`app/produto/[id].tsx`).
+   - Consulta detalhada do produto selecionado na API.
+   - Exibição de imagem em alta resolução, título, descrição, preço com desconto em destaque e botão de retorno.
 
-## Learn more
+4. **⚙️ Tela de Configurações e Logout:**
+   - Exibição do e-mail armazenado na Store do Redux.
+   - Funcionalidade de **Logout** que limpa a sessão e redireciona o usuário de volta para a Tela de Login de forma segura.
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 📁 Estrutura do Projeto
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```text
+catalogo-mobile/
+├── app/                        # Roteamento pelo Expo Router
+│   ├── (tabs)/                 # Grupo de rotas com Bottom Navigation
+│   │   ├── _layout.tsx         # Configuração das abas inferiores
+│   │   ├── home.tsx            # Tela principal com Header customizado (Masculino/Feminino)
+│   │   └── configuracoes.tsx   # Tela de perfil/configurações e Logout
+│   ├── produto/
+│   │   └── [id].tsx            # Rota dinâmica de Detalhes do Produto
+│   ├── _layout.tsx             # Root Layout (Provider do Redux Toolkit)
+│   └── index.tsx               # Tela de Login (Rota Raiz /)
+├── src/                        # Regras de Negócio e Componentes Reutilizáveis
+│   ├── screens/                # Componentes visuais das listas de produtos
+│   │   ├── masculino.tsx
+│   │   └── feminino.tsx
+│   ├── services/
+│   │   └── api.ts              # Configuração do Axios (BaseURL DummyJSON)
+│   └── store/                  # Estado Global (Redux Toolkit)
+│       ├── index.ts            # Store centralizada
+│       └── userSlice.ts        # Slice de autenticação de usuário
+└── README.md
